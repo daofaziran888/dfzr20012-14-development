@@ -289,8 +289,195 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
         "出具日期": "2026-09-05", "法律意见": "建议补充知识产权归属条款和赔偿责任限制",
         "引用条款": "第2条、第1条",
         "登记编号": "EXTE-0001", "负责人": "张法务",
-        "生效版本": "v1", "备注说明": "外部律所审查意见",
+        "生效版本": "v1", "备注说明": "外部律所审查意见（固定表格台账）",
     }],
+    # ============================================================
+    # 外聘意见矛盾引文复核：签收台账（报告版本级，可流转）
+    # ============================================================
+    "opinion_receipt": [
+        {
+            "id": 1, "status": "已确认", "pending": False, "abnormal": False,
+            "report_id": "RPT-MH-20261120-V1",
+            "登记编号": "RCPT-MH-01", "律所名称": "明衡律师事务所",
+            "文档名称": "关于《星河产线设备采购合同》争议事项的法律意见书",
+            "文档版本": "V1.0", "receipt_status": "signed",
+            "signed_by": "周明", "signed_at": "2026-11-21T10:15:00+08:00",
+            "负责人": "周明", "备注说明": "两份意见之一，已签收",
+        },
+        {
+            "id": 2, "status": "待确认", "pending": True, "abnormal": False,
+            "report_id": "RPT-ZY-20261128-V2CORR",
+            "登记编号": "RCPT-ZY-C1", "律所名称": "正源律师事务所",
+            "文档名称": "关于《星河产线设备采购合同》争议事项的法律意见书（更正版）",
+            "文档版本": "V2.0-C1", "receipt_status": "unsigned",
+            "signed_by": None, "signed_at": None,
+            "负责人": "周明", "备注说明": "更正解除方案的更正版，一并送复核时尚未签收",
+        },
+        {
+            "id": 3, "status": "已撤回", "pending": False, "abnormal": False,
+            "report_id": "RPT-ZY-20261125-V1",
+            "登记编号": "RCPT-ZY-V1", "律所名称": "正源律师事务所",
+            "文档名称": "关于《星河产线设备采购合同》争议事项的法律意见书",
+            "文档版本": "V1.0", "receipt_status": "superseded",
+            "signed_by": "周明", "signed_at": "2026-11-26T09:30:00+08:00",
+            "负责人": "周明", "备注说明": "已被 V2.0-C1 更正替代，归档留痕",
+        },
+    ],
+    # ============================================================
+    # 外聘意见矛盾引文复核：意见取舍记录（同一复核一条，含事件流与快照）
+    # ============================================================
+    "opinion_selection": [
+        {
+            "id": 1, "status": "待确认", "pending": True, "abnormal": False,
+            "登记编号": "SEL-RV-2026-1128-01",
+            "review_id": "RV-2026-1128",
+            "合同名称": "星河产线设备采购合同",
+            "负责人": "周明",
+            "phase": "T0-unsigned",
+            "created_at": "2026-12-02T09:05:00+08:00",
+            "updated_at": "2026-12-02T09:10:00+08:00",
+            "items": [
+                {
+                    "argument_id": "ARG-TERM",
+                    "title": "解除方案：同一解除条款下两家律所相反建议",
+                    "topic_id": "TERM-82",
+                    "contract_clause": "第8.1条 催告与补救 / 第8.2条 解除权",
+                    "status": "pending",
+                    "confirmed": False,
+                    "chosen_citation": None,
+                    "candidate_citations": [
+                        "RPT-MH-20261120-V1#MH-P3-1",
+                        "RPT-ZY-20261128-V2CORR#ZY-C1-P3-2",
+                    ],
+                    "opposition": True,
+                    "reason": (
+                        "两家律所对同一解除条款给出相反建议：明衡V1.0第3.1段主张逾期36日"
+                        "已超第8.2条30日门槛、可径行解除（该意见已签收）；正源更正版"
+                        "V2.0-C1第3.2段主张第8.1条书面催告与15日补救期是前置程序、"
+                        "买方尚未催告，应先催告暂不解除（该更正尚未签收）。"
+                        "两处依据均须保留，不得以出具时间更晚的更正意见作为唯一结论；"
+                        "更正签收仅确认收文，不替代法务取舍。故解除论点暂不写入可采纳方案。"
+                    ),
+                    "materials_at_time": [
+                        {"ref": "CT-XH-2026-017@v1.2", "label": "《星河产线设备采购合同》v1.2（第8.1/8.2/11.3条）", "state": "可用"},
+                        {"ref": "RPT-MH-20261120-V1", "label": "明衡律师事务所法律意见书 V1.0", "state": "已签收（2026-11-21 周明）"},
+                        {"ref": "RPT-ZY-20261128-V2CORR", "label": "正源律师事务所法律意见书（更正版）V2.0-C1", "state": "未签收（更正）"},
+                        {"ref": "RPT-ZY-20261125-V1", "label": "正源律师事务所法律意见书 V1.0（被更正替代，归档留痕）", "state": "已被更正版替代"},
+                    ],
+                    "decided_by": None,
+                    "decided_at": None,
+                },
+                {
+                    "argument_id": "ARG-COMP",
+                    "title": "赔偿论点：第11.3条逾期交付赔偿",
+                    "topic_id": "COMP-113",
+                    "contract_clause": "第11.3条 逾期交付赔偿",
+                    "status": "confirmed",
+                    "confirmed": True,
+                    "chosen_citation": "RPT-MH-20261120-V1#MH-P4-1",
+                    "candidate_citations": [
+                        "RPT-MH-20261120-V1#MH-P4-1",
+                        "RPT-ZY-20261128-V2CORR#ZY-C1-P4-2",
+                    ],
+                    "opposition": False,
+                    "source_artifact": "AUD-COMP-20261130",
+                    "reason": (
+                        "赔偿论点已于2026-11-30经法务负责人陈静核定通过（核定单"
+                        "AUD-COMP-20261130）：第11.3条违约金暂计54,000元低于实际损失"
+                        "386,000元（替代采购价差312,000元＋仓储人工74,000元），"
+                        "依《民法典》第五百八十五条第二款按实际损失主张。核定依据为"
+                        "已签收的明衡V1.0第4.1段、合同第11.3条及损失证据包EV-20261128；"
+                        "正源更正版第4.2段结论一致，仅作印证，其签收状态不影响本核定依据。"
+                    ),
+                    "materials_at_time": [
+                        {"ref": "CT-XH-2026-017@v1.2", "label": "《星河产线设备采购合同》v1.2（第11.3条）", "state": "可用"},
+                        {"ref": "RPT-MH-20261120-V1", "label": "明衡律师事务所法律意见书 V1.0 第4.1段", "state": "已签收（2026-11-21 周明）"},
+                        {"ref": "AUD-COMP-20261130", "label": "赔偿论点核定单", "state": "核定通过（2026-11-30 陈静）"},
+                        {"ref": "EV-20261128", "label": "损失证据包（价差发票、仓储凭证）", "state": "已核验"},
+                        {"ref": "RPT-ZY-20261128-V2CORR", "label": "正源更正版第4.2段（结论一致，仅印证）", "state": "未签收（更正）"},
+                    ],
+                    "decided_by": "陈静",
+                    "decided_at": "2026-11-30T16:20:00+08:00",
+                },
+            ],
+            "events": [
+                {"at": "2026-11-30T16:20:00+08:00", "type": "argument_approved", "actor": "陈静",
+                 "argument_id": "ARG-COMP", "detail": "赔偿论点核定通过，依据核定单 AUD-COMP-20261130"},
+                {"at": "2026-12-02T09:05:00+08:00", "type": "review_opened", "actor": "周明",
+                 "detail": "同一外聘复核 RV-2026-1128 包含解除、赔偿两个论点；明衡V1.0与正源更正版一并送复核，更正尚未签收"},
+                {"at": "2026-12-02T09:10:00+08:00", "type": "snapshot_created", "actor": "系统",
+                 "round": "T0-unsigned", "detail": "生成 T0 取舍快照，固化取舍原因与当时可用资料"},
+            ],
+            "snapshots": [
+                {
+                    "round": "T0-unsigned",
+                    "at": "2026-12-02T09:10:00+08:00",
+                    "label": "更正未签收时的取舍记录快照（旧件，永久保留）",
+                    "trigger_event": "snapshot_created",
+                    "receipt_states": {
+                        "RPT-MH-20261120-V1": "signed",
+                        "RPT-ZY-20261128-V2CORR": "unsigned",
+                        "RPT-ZY-20261125-V1": "superseded",
+                    },
+                    "items": [
+                        {
+                            "argument_id": "ARG-TERM",
+                            "title": "解除方案：同一解除条款下两家律所相反建议",
+                            "topic_id": "TERM-82",
+                            "status": "pending",
+                            "chosen_citation": None,
+                            "candidate_citations": [
+                                "RPT-MH-20261120-V1#MH-P3-1",
+                                "RPT-ZY-20261128-V2CORR#ZY-C1-P3-2",
+                            ],
+                            "opposition": True,
+                            "reason": (
+                                "两家律所对同一解除条款给出相反建议：明衡V1.0第3.1段主张可径行解除"
+                                "（已签收）；正源更正版V2.0-C1第3.2段主张先催告补救、暂不解除"
+                                "（更正尚未签收）。两处依据均保留，不以后出意见为唯一结论，待签收与取舍。"
+                            ),
+                            "decided_by": None,
+                            "decided_at": None,
+                        },
+                        {
+                            "argument_id": "ARG-COMP",
+                            "title": "赔偿论点：第11.3条逾期交付赔偿",
+                            "topic_id": "COMP-113",
+                            "status": "confirmed",
+                            "chosen_citation": "RPT-MH-20261120-V1#MH-P4-1",
+                            "candidate_citations": [
+                                "RPT-MH-20261120-V1#MH-P4-1",
+                                "RPT-ZY-20261128-V2CORR#ZY-C1-P4-2",
+                            ],
+                            "source_artifact": "AUD-COMP-20261130",
+                            "reason": (
+                                "赔偿论点已核定通过：按实际损失386,000元主张，依据已签收明衡V1.0第4.1段、"
+                                "合同第11.3条与证据包；正源更正版第4.2段一致仅作印证。"
+                            ),
+                            "decided_by": "陈静",
+                            "decided_at": "2026-11-30T16:20:00+08:00",
+                        },
+                    ],
+                    "events": [
+                        {"at": "2026-11-30T16:20:00+08:00", "type": "argument_approved", "actor": "陈静",
+                         "argument_id": "ARG-COMP", "detail": "赔偿论点核定通过，依据核定单 AUD-COMP-20261130"},
+                        {"at": "2026-12-02T09:05:00+08:00", "type": "review_opened", "actor": "周明",
+                         "detail": "两份意见一并送复核，更正尚未签收"},
+                    ],
+                    "materials": [
+                        {"ref": "CT-XH-2026-017@v1.2", "label": "《星河产线设备采购合同》v1.2", "state": "可用"},
+                        {"ref": "RPT-MH-20261120-V1", "label": "明衡所法律意见书 V1.0", "state": "已签收"},
+                        {"ref": "RPT-ZY-20261128-V2CORR", "label": "正源所法律意见书（更正版）V2.0-C1", "state": "未签收（更正）"},
+                        {"ref": "RPT-ZY-20261125-V1", "label": "正源所 V1.0（被替代归档）", "state": "已被更正版替代"},
+                        {"ref": "AUD-COMP-20261130", "label": "赔偿论点核定单", "state": "核定通过"},
+                        {"ref": "EV-20261128", "label": "损失证据包", "state": "已核验"},
+                    ],
+                },
+            ],
+        },
+    ],
+    # 送审包在“生成并采纳”时追加，初始为空。
+    "opinion_submission": [],
     "knowledge": [{
         "id": 1, "status": "已确认", "pending": False, "abnormal": False,
         "案例名称": "某科技公司软件开发合同纠纷案",
